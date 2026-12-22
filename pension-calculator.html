@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly Pension Calculator — Feb 2027 to Jul 2027</title>
+<style>
+  :root {
+    --navy: #0F2044; --navy-soft: #1A2E52; --gold: #C29432;
+    --cream: #FAF7F0; --paper: #FFFFFF; --slate: #485262;
+    --accent: #A8322A; --border: #E8E2D5; --gold-bg: #FFF6DC;
+    --green: #2E7D32;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--cream); color: var(--navy);
+    line-height: 1.6; min-height: 100vh;
+  }
+  header {
+    background: var(--navy); color: var(--cream);
+    padding: 2.5rem 2rem 2rem; text-align: center;
+    border-top: 4px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+  }
+  header .eyebrow {
+    color: var(--gold); font-size: 0.8rem; letter-spacing: 2px;
+    font-weight: bold; margin-bottom: 0.5rem;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+  }
+  header h1 { font-size: 2.4rem; font-weight: bold; margin-bottom: 0.4rem; }
+  header p {
+    color: rgba(250, 247, 240, 0.85);
+    font-style: italic; font-size: 1.05rem;
+  }
+  main { max-width: 780px; margin: 2rem auto; padding: 0 1.5rem; }
+
+  .card {
+    background: var(--paper); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.8rem; margin-bottom: 1.5rem;
+    box-shadow: 0 2px 10px rgba(15, 32, 68, 0.05);
+  }
+  .card h2 {
+    color: var(--navy); border-bottom: 2px solid var(--gold);
+    padding-bottom: 0.5rem; margin-bottom: 1.2rem; font-size: 1.3rem;
+  }
+
+  .field { display: flex; flex-direction: column; margin-bottom: 1.1rem; }
+  .field label {
+    font-size: 0.8rem; font-weight: bold; color: var(--slate);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.35rem;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  }
+  .field label .auto-badge {
+    background: var(--gold); color: var(--navy);
+    font-size: 0.6rem; padding: 0.15rem 0.45rem;
+    border-radius: 2px; letter-spacing: 0.5px;
+    font-weight: bold;
+  }
+  .field label .round-badge {
+    background: var(--gold-bg); color: var(--gold);
+    border: 1px solid var(--gold);
+    font-size: 0.6rem; padding: 0.15rem 0.45rem;
+    border-radius: 2px; letter-spacing: 0.5px;
+    font-weight: bold;
+  }
+  .field input, .field select {
+    padding: 0.75rem 0.9rem; border: 1.5px solid var(--border);
+    border-radius: 4px; font-size: 1.05rem; color: var(--navy);
+    background: var(--paper); transition: border-color 0.2s;
+    font-family: inherit;
+  }
+  .field input:focus, .field select:focus {
+    outline: none; border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(194, 148, 50, 0.15);
+  }
+  /* Auto-filled / locked inputs look clearly non-editable */
+  .field input[readonly], .field input:disabled {
+    background: #F6F3EC; color: var(--slate);
+    border-style: dashed; cursor: not-allowed;
+  }
+  .field small {
+    font-size: 0.73rem; color: var(--slate); margin-top: 0.3rem;
+    font-style: italic; line-height: 1.4;
+  }
+
+  .btn {
+    background: var(--navy); color: var(--cream); border: none;
+    padding: 1rem 2rem; font-size: 1rem; font-weight: bold;
+    letter-spacing: 1px; border-radius: 4px; cursor: pointer;
+    transition: all 0.2s; margin-top: 0.5rem; width: 100%;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+  }
+  .btn:hover { background: var(--navy-soft); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+
+  .net-pension-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+    color: var(--cream); border-radius: 12px;
+    padding: 2.8rem 2rem; text-align: center;
+    margin-bottom: 1.5rem;
+    border: 2px solid var(--gold);
+    box-shadow: 0 10px 28px rgba(15, 32, 68, 0.18);
+    position: relative; overflow: hidden;
+  }
+  .net-pension-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .net-pension-card .label {
+    color: var(--gold); font-size: 0.82rem;
+    letter-spacing: 3px; font-weight: bold;
+    text-transform: uppercase; margin-bottom: 0.6rem;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+  }
+  .net-pension-card .value {
+    font-size: 3.4rem; font-weight: bold;
+    line-height: 1.1; color: var(--cream);
+    margin-bottom: 0.5rem;
+    font-family: 'Georgia', serif;
+    letter-spacing: -1px;
+  }
+  .net-pension-card .sub {
+    color: rgba(250, 247, 240, 0.75);
+    font-style: italic; font-size: 0.95rem;
+  }
+
+  .breakdown {
+    background: var(--paper); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.5rem 1.8rem;
+    box-shadow: 0 2px 10px rgba(15, 32, 68, 0.05);
+  }
+  .breakdown h3 {
+    color: var(--navy); font-size: 0.95rem;
+    margin-bottom: 1rem;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    text-transform: uppercase; letter-spacing: 1.2px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+  }
+  .calc-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 0.55rem 0; border-bottom: 1px dashed var(--border);
+    font-size: 0.95rem;
+  }
+  .calc-row:last-child { border-bottom: none; }
+  .calc-row .label {
+    color: var(--slate); flex: 1; line-height: 1.35;
+  }
+  .calc-row .label .formula {
+    display: block; font-size: 0.72rem;
+    color: var(--slate); opacity: 0.7;
+    margin-top: 0.15rem; font-style: italic;
+  }
+  .calc-row .label .round-tag {
+    display: inline-block;
+    background: var(--gold-bg); color: var(--gold);
+    border: 1px solid var(--gold);
+    font-size: 0.62rem; padding: 0.1rem 0.4rem;
+    border-radius: 2px; margin-left: 0.4rem;
+    font-style: normal; font-weight: bold;
+    letter-spacing: 0.5px;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+  }
+  .calc-row .value {
+    font-weight: bold; color: var(--navy); font-size: 1rem;
+    text-align: right; padding-left: 1rem;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+  }
+  .calc-row.plus .value { color: var(--green); }
+  .calc-row.minus .value { color: var(--accent); }
+  .calc-row.final {
+    background: var(--gold-bg);
+    padding: 0.85rem 1rem;
+    margin: 0.5rem -1rem 0;
+    border-radius: 4px; border-bottom: none;
+    border-top: 2px solid var(--gold);
+  }
+  .calc-row.final .label {
+    font-weight: bold; color: var(--navy); font-size: 1rem;
+  }
+  .calc-row.final .value { font-size: 1.35rem; color: var(--gold); }
+
+  .disclaimer {
+    font-size: 0.75rem; color: var(--slate); font-style: italic;
+    text-align: center; padding: 1.5rem 1rem; margin-top: 2rem;
+    max-width: 780px; margin-left: auto; margin-right: auto;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.7rem; }
+    .card, .breakdown { padding: 1.2rem; }
+    .net-pension-card { padding: 2rem 1.2rem; }
+    .net-pension-card .value { font-size: 2.3rem; }
+    .calc-row { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+    .calc-row .value { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">FEB 2027 – JUL 2027 · PROJECTED DR</div>
+  <h1>Monthly Pension Calculator</h1>
+  <p>Net pension after DR, Ex-Gratia, and Commutation</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Inputs</h2>
+
+    <div class="field">
+      <label for="bipartite">Bipartite Number</label>
+      <select id="bipartite">
+        <option value="5">5th Bipartite  (retired 01.01.1986 – 31.10.1992)</option>
+        <option value="6">6th Bipartite  (retired 01.11.1992 – 31.03.1998)</option>
+        <option value="7">7th Bipartite  (retired 01.04.1998 – 31.10.2002)</option>
+        <option value="8">8th Bipartite  (retired 01.11.2002 – 31.10.2007)</option>
+        <option value="9">9th Bipartite  (retired 01.11.2007 – 31.10.2012)</option>
+        <option value="10">10th Bipartite (retired 01.11.2012 – 31.10.2017)</option>
+        <option value="11">11th Bipartite (retired 01.11.2017 – 31.10.2022)</option>
+        <option value="12">12th Bipartite (retired on or after 01.11.2022)</option>
+      </select>
+      <small>Selecting a bipartite auto-fills DR% and Ex-Gratia (both remain editable)</small>
+    </div>
+
+    <div class="field">
+      <label for="basic">Basic Pension (Rs / month)</label>
+      <input type="number" id="basic" value="1000" min="100" step="100">
+      <small>Your basic pension before DR is applied</small>
+    </div>
+
+    <div class="field">
+      <label for="dr">DR (%)  <span class="auto-badge">AUTO-FILLED</span></label>
+      <input type="number" id="dr" step="0.01">
+      <small id="drHint">Auto-filled from Feb 2027 projected DR</small>
+    </div>
+
+    <div class="field">
+      <label for="exgratia">Ex-Gratia Amount (Rs / month)  <span class="auto-badge">AUTO-FILLED</span>  <span class="round-badge">ROUNDED TO 100</span></label>
+      <input type="number" id="exgratia" step="1" value="0">
+      <small id="egHint">Auto-scaled from bipartite rate — rounded to nearest 100</small>
+    </div>
+
+    <!-- ===== COMMUTATION ===== -->
+    <div class="field">
+      <label for="commutationApplicable">Commutation Applicable?</label>
+      <select id="commutationApplicable">
+        <option value="no" selected>No — not applicable (Rs 0)</option>
+        <option value="yes">Yes — commute 1/3 of Basic Pension</option>
+      </select>
+      <small>If "Yes", the monthly deduction is Basic Pension ÷ 3. If "No", it is taken as 0.</small>
+    </div>
+
+    <div class="field">
+      <label for="commutation">Commutation Amount (Rs / month)  <span class="auto-badge" id="commBadge" style="display:none">AUTO — BASIC ÷ 3</span></label>
+      <input type="number" id="commutation" step="1" value="0" disabled>
+      <small id="commHint">Set to Rs 0 — commutation not applicable</small>
+    </div>
+    <!-- ======================== -->
+
+    <button class="btn" onclick="calculate()">Calculate Net Pension</button>
+  </section>
+
+  <section id="result" style="display:none">
+    <div class="net-pension-card">
+      <div class="label">Net Pension · Feb 2027 to Jul 2027</div>
+      <div class="value" id="netValue">Rs —</div>
+      <div class="sub">Per month · after commutation</div>
+    </div>
+
+    <div class="breakdown">
+      <h3>How It's Calculated</h3>
+      <div id="breakdownRows"></div>
+    </div>
+  </section>
+</main>
+
+<div class="disclaimer" id="disclaimer" style="display:none">
+  <strong>DR% for Feb 2027 – Jul 2027</strong> is projected at the rates from the 12th Bipartite revision cycle (+101 slabs over Aug 2026 – Jan 2027).
+  Official rates will be confirmed when the IBA circular is published in early February 2027.
+  <br><br>
+  <strong>Ex-Gratia rounding:</strong> The ex-gratia amount is rounded to the nearest 100 — if the last two digits are less than 50, they become 00; if 50 or more, they become the next 100.
+  <br><br>
+  <strong>Commutation:</strong> If opted, the monthly deduction is one-third of the Basic Pension (rounded to the nearest rupee); if not opted, it is Rs 0.
+  <br><br>
+  <strong>Formula:</strong> Net Pension = Basic × (1 + DR% / 100) + Ex-Gratia − Commutation.
+</div>
+
+<script>
+// ============================================================
+// DATA — Feb 2027 projected DR + Ex-Gratia rates (per Rs 1000 base)
+// ============================================================
+const DATA = {
+  5:  { name: '5th Bipartite',  dr: 1628.10, exGratia: 2400 },
+  6:  { name: '6th Bipartite',  dr:  802.55, exGratia: 1109 },
+  7:  { name: '7th Bipartite',  dr:  518.16, exGratia:  608 },
+  8:  { name: '8th Bipartite',  dr:  361.44, exGratia:  264 },
+  9:  { name: '9th Bipartite',  dr:  280.65, exGratia:  155 },
+  10: { name: '10th Bipartite', dr:  147.00, exGratia:   60 },
+  11: { name: '11th Bipartite', dr:   69.44, exGratia:   27 },
+  12: { name: '12th Bipartite', dr:   34.00, exGratia:    0 }
+};
+
+function fmt(n) {
+  if (n === null || n === undefined || isNaN(n)) return 'Rs —';
+  return 'Rs ' + Math.round(n).toLocaleString('en-IN');
+}
+
+function fmtPct(n) {
+  if (n === null || n === undefined || isNaN(n)) return '—';
+  return n.toFixed(2) + '%';
+}
+
+// ============================================================
+// ROUNDING — nearest 100, half-up
+//   if last two digits < 50  → round down to 00
+//   if last two digits >= 50 → round up to next 100
+// ============================================================
+function roundExGratia(x) {
+  x = Math.round(x); // ensure integer
+  const rem = x % 100;
+  return x - rem + (rem >= 50 ? 100 : 0);
+}
+
+// ============================================================
+// COMMUTATION
+//   No  → Rs 0 (locked)
+//   Yes → Basic Pension ÷ 3 (rounded to nearest rupee, locked)
+// ============================================================
+function updateCommutation() {
+  const applies = document.getElementById('commutationApplicable').value === 'yes';
+  const basic = parseFloat(document.getElementById('basic').value) || 0;
+  const input = document.getElementById('commutation');
+  const badge = document.getElementById('commBadge');
+  const hint = document.getElementById('commHint');
+
+  if (applies) {
+    const amount = Math.round(basic / 3);
+    input.disabled = false;
+    input.readOnly = true;
+    input.value = amount;
+    badge.style.display = 'inline-block';
+    hint.textContent = 'Basic Pension ' + fmt(basic) + ' ÷ 3 = ' + fmt(amount) + ' per month (rounded to nearest rupee)';
+  } else {
+    input.readOnly = false;
+    input.disabled = true;
+    input.value = 0;
+    badge.style.display = 'none';
+    hint.textContent = 'Set to Rs 0 — commutation not applicable';
+  }
+}
+
+function autoFill() {
+  const bip = parseInt(document.getElementById('bipartite').value);
+  const d = DATA[bip];
+  const basic = parseFloat(document.getElementById('basic').value) || 1000;
+  const scale = basic / 1000;
+
+  // DR% — Feb 2027 projection
+  document.getElementById('dr').value = d.dr;
+  document.getElementById('drHint').textContent =
+    d.name + ' · Feb 2027 projected DR — editable';
+
+  // Ex-Gratia — scale from per-1000 base, then ROUND to nearest 100
+  const rawEg = d.exGratia * scale;
+  const roundedEg = roundExGratia(rawEg);
+  document.getElementById('exgratia').value = roundedEg;
+  document.getElementById('egHint').textContent =
+    d.exGratia > 0
+      ? 'Rs ' + d.exGratia.toLocaleString('en-IN') + ' × ' + scale.toFixed(2)
+        + ' = ' + Math.round(rawEg).toLocaleString('en-IN')
+        + ' → rounded to Rs ' + roundedEg.toLocaleString('en-IN')
+      : 'Not applicable for 12th Bipartite';
+
+  // Commutation depends on Basic Pension → keep it in sync
+  updateCommutation();
+}
+
+function calculate() {
+  updateCommutation(); // ensure commutation is current before reading it
+
+  const bip = parseInt(document.getElementById('bipartite').value);
+  const d = DATA[bip];
+  const basic = parseFloat(document.getElementById('basic').value) || 0;
+  const dr = parseFloat(document.getElementById('dr').value) || 0;
+  const rawExGratia = parseFloat(document.getElementById('exgratia').value) || 0;
+  const exGratia = roundExGratia(rawExGratia); // safety net
+  const commApplies = document.getElementById('commutationApplicable').value === 'yes';
+  const commutation = parseFloat(document.getElementById('commutation').value) || 0;
+
+  if (basic <= 0) {
+    alert('Please enter a valid Basic Pension.');
+    return;
+  }
+
+  const pensionWithDA = basic * (1 + dr / 100);
+  const totalBeforeCommutation = pensionWithDA + exGratia;
+  const netPension = totalBeforeCommutation - commutation;
+
+  document.getElementById('netValue').textContent = fmt(netPension);
+
+  const egWasRounded = rawExGratia !== exGratia;
+  const egNote = egWasRounded
+    ? '<span class="round-tag">rounded from ' + Math.round(rawExGratia).toLocaleString('en-IN') + '</span>'
+    : '';
+
+  const commFormula = commApplies
+    ? 'Basic Pension ÷ 3 = ' + fmt(Math.round(basic / 3))
+    : 'Not applicable — Rs 0';
+
+  const rows = `
+    <div class="calc-row">
+      <span class="label">Basic Pension<span class="formula">Your input</span></span>
+      <span class="value">${fmt(basic)}</span>
+    </div>
+    <div class="calc-row">
+      <span class="label">DR% — Feb 2027<span class="formula">${d.name} · projected</span></span>
+      <span class="value">${fmtPct(dr)}</span>
+    </div>
+    <div class="calc-row plus">
+      <span class="label">Pension with DA<span class="formula">Basic × (1 + DR% / 100)</span></span>
+      <span class="value">${fmt(pensionWithDA)}</span>
+    </div>
+    <div class="calc-row plus">
+      <span class="label">+ Ex-Gratia ${egNote}<span class="formula">As applicable · rounded to nearest 100</span></span>
+      <span class="value">${fmt(exGratia)}</span>
+    </div>
+    <div class="calc-row minus">
+      <span class="label">− Commutation<span class="formula">${commFormula}</span></span>
+      <span class="value">${commutation > 0 ? '− ' + fmt(commutation) : '—'}</span>
+    </div>
+    <div class="calc-row final">
+      <span class="label">Net Pension</span>
+      <span class="value">${fmt(netPension)}</span>
+    </div>
+  `;
+
+  document.getElementById('breakdownRows').innerHTML = rows;
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('disclaimer').style.display = 'block';
+  document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.getElementById('bipartite').addEventListener('change', autoFill);
+document.getElementById('basic').addEventListener('input', autoFill);
+document.getElementById('commutationApplicable').addEventListener('change', updateCommutation);
+
+// Round on blur — so any user edit is normalised to nearest 100
+document.getElementById('exgratia').addEventListener('blur', function(e) {
+  const val = parseFloat(e.target.value);
+  if (!isNaN(val)) {
+    e.target.value = roundExGratia(val);
+  }
+});
+
+window.addEventListener('load', function() {
+  autoFill();
+  updateCommutation();
+});
+</script>
+</body>
+</html>

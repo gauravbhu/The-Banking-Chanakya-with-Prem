@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banking Chanakya with Prem – Videos & Calculators</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f5f7fa;
+      color: #1e2a3a;
+      line-height: 1.6;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #0a2342 0%, #1b3a5c 100%);
+      color: white;
+      padding: 40px 20px;
+      border-radius: 0 0 20px 20px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    header h1 { font-size: 2.4rem; margin-bottom: 10px; }
+    header p { opacity: 0.92; max-width: 700px; margin: 0 auto 20px; }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+    }
+    .channel-link {
+      display: inline-block;
+      background: #ff4d4d;
+      color: white;
+      text-decoration: none;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(255, 77, 77, 0.3);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .channel-link:hover { background: #e63939; transform: translateY(-2px); }
+
+    /* ===== Calculator links ===== */
+    .calculator-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #C29432 0%, #A87A20 100%);
+      color: #0F2044;
+      text-decoration: none;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 14px rgba(194, 148, 50, 0.45);
+      border: 2px solid #FFF6DC;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+    .calculator-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(194, 148, 50, 0.55);
+      background: linear-gradient(135deg, #D4A43C 0%, #B88828 100%);
+    }
+    .calculator-link .icon { font-size: 1.2rem; }
+
+    /* Variant for Arrears Calculator */
+    .arrears-link {
+      background: linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border: 2px solid #dbeafe;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.35);
+    }
+    .arrears-link:hover {
+      background: linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%);
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.5);
+    }
+
+    /* ===== INTRO SECTION (Text Left + Photo Right) ===== */
+    .intro-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 32px 34px;
+      box-shadow: 0 4px 18px rgba(10, 35, 66, 0.08);
+      border: 1px solid #e1e7ef;
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 34px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+    .intro-text h2 {
+      font-size: 1.75rem;
+      color: #0a2342;
+      margin-bottom: 14px;
+      border-left: 6px solid #ff4d4d;
+      padding-left: 14px;
+    }
+    .intro-text p {
+      margin-bottom: 12px;
+      color: #2b3a4e;
+      font-size: 0.98rem;
+    }
+    .intro-text ul {
+      margin: 8px 0 14px 22px;
+      color: #2b3a4e;
+      font-size: 0.96rem;
+    }
+    .intro-text ul li { margin-bottom: 5px; }
+
+    .intro-photo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .intro-photo img {
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 4px solid #f0f4f8;
+      box-shadow: 0 8px 22px rgba(10, 35, 66, 0.18);
+      display: block;
+    }
+
+    /* ===== VIDEO SECTIONS ===== */
+    .section-title {
+      font-size: 1.7rem;
+      margin: 36px 0 8px;
+      color: #0a2342;
+      border-left: 6px solid #ff4d4d;
+      padding-left: 16px;
+    }
+    .section-sub {
+      color: #6b7a8f;
+      margin: 0 0 18px 22px;
+      font-size: 0.95rem;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .video-card {
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .video-card:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1); }
+    .video-card .num {
+      font-size: 0.8rem;
+      color: #6b7a8f;
+      margin-bottom: 6px;
+    }
+    .video-card h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #0a2342;
+      line-height: 1.35;
+    }
+    .video-card a {
+      color: #ff4d4d;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      word-break: break-all;
+      margin-top: auto;
+    }
+    .video-card a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 60px;
+      padding: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #6b7a8f;
+      border-top: 1px solid #dce1e8;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 780px) {
+      .intro-card {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+        text-align: left;
+      }
+      .intro-photo { order: -1; }
+      .intro-photo img { max-width: 220px; }
+    }
+    @media (max-width: 480px) {
+      header h1 { font-size: 1.8rem; }
+      .intro-text h2 { font-size: 1.4rem; }
+      .channel-link, .calculator-link {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📘 Banking Chanakya with Prem</h1>
+    <p>Banking awareness, exam preparation, salary updates, pension news, and financial insights from the YouTube channel.</p>
+    <div class="header-actions">
+      <a href="https://www.youtube.com/@bankingchanakya_with_Prem" class="channel-link" target="_blank" rel="noopener">
+        ▶ Visit the YouTube Channel
+      </a>
+      <a href="pension-calculator.html" class="calculator-link">
+        <span class="icon">🧮</span> Monthly Pension Calculator
+      </a>
+      <a href="arrears.html" class="calculator-link arrears-link">
+        <span class="icon">📊</span> Arrears Calculator
+      </a>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- ===== INTRO SECTION ===== -->
+    <section class="intro-card">
+      <div class="intro-text">
+        <h2>Welcome to my Webpage!</h2>
+        <p>
+          I am <strong>Prem Kumar Singh</strong>, a passionate banking professional and a certified and associate member of the
+          Indian Institute of Banking &amp; Finance (IIBF), committed to promoting financial literacy and helping
+          aspiring bankers build successful careers.
+        </p>
+        <p>On my YouTube channel, you'll find practical and easy-to-understand content on:</p>
+        <ul>
+          <li>Competitive exam preparations and strategies</li>
+          <li>Bank and other exam preparation</li>
+          <li>Banking interview guidance and career tips</li>
+          <li>RBI guidelines and banking regulations</li>
+          <li>Motivation and career development for banking aspirants</li>
+        </ul>
+        <p>
+          My goal is to simplify complex topics, share practical knowledge through my videos, and help students,
+          professionals, and job seekers achieve their career goals.
+        </p>
+      </div>
+
+      <div class="intro-photo">
+        <img src="prem.jpg" alt="Prem Kumar Singh – Banking Chanakya with Prem" />
+      </div>
+    </section>
+
+    <!-- ===== VIDEOS ===== -->
+    <h2 class="section-title">🎬 Videos</h2>
+    <p class="section-sub">50 most recent long-form uploads</p>
+
+    <div class="video-grid">
+
+      <div class="video-card">
+        <div class="num">Video #1</div>
+        <h3>😲😱 Banking Corporate Governance Reforms bill 2026: Implementations on PSBs and RRBs #bank #rrb #psb</h3>
+        <a href="https://www.youtube.com/watch?v=T4qvSIW5gIU" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #2</div>
+        <h3>SEBI Grade A Officer Salary, Perks &amp; Career Growth | Full Breakdown #bank #salary</h3>
+        <a href="https://www.youtube.com/watch?v=EgIh-BOzD7w" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #3</div>
+        <h3>🤔 😱 RRB Pension Updation — Supreme Court Verdict - What It Means for RRB Pensioners #bank #retirees</h3>
+        <a href="https://www.youtube.com/watch?v=DmN9fxYgwa8" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #4</div>
+        <h3>M.C. Singla Case: The Complete Pension Updation Calculation — RBI Formula #bank #retirees #rbi</h3>
+        <a href="https://www.youtube.com/watch?v=Eae9K2aPE0M" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #5</div>
+        <h3>M.C. Singla Verdict: SBI, RRB, Merged Bank Pensioners—Who Is Eligible? #bank #retirees</h3>
+        <a href="https://www.youtube.com/watch?v=44rKZDmlhVY" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #6</div>
+        <h3>😲😱 30-Year Wait Ends: SC Orders Bank Pension Updation at RBI Rates ⚖️ M.C. SINGLA #retirees #bank</h3>
+        <a href="https://www.youtube.com/watch?v=JUvr4ogMxxY" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #7</div>
+        <h3>🔥 RBI Grade A Officer Recruitment 2026 | ₹1.28 Lakh In-Hand Salary 💰 #bank #salary #rbi</h3>
+        <a href="https://www.youtube.com/watch?v=q0AeLY9aRqk" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #8</div>
+        <h3>🔔 😱 SC GRANTS PENSION UPDATION FROM 01 MARCH 2019 — HISTORIC VICTORY FOR BANK PENSIONERS #retirees</h3>
+        <a href="https://www.youtube.com/watch?v=hry6MMjHf3w" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #9</div>
+        <h3>Forfeiture of Pension &amp; Retirement Benefits | Supreme Court | Dismissed Employees #retiree #bank</h3>
+        <a href="https://www.youtube.com/watch?v=F-PvfjmCtTc" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #10</div>
+        <h3>😲😱 NABARD Grade A Salary 2026 🔥🔥 | Perks, Facilities, Job Profile &amp; Career Growth #bank #salary</h3>
+        <a href="https://www.youtube.com/watch?v=eNZQ_0zyCP4" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #11</div>
+        <h3>5-Day Banking: BIG BREAKTHROUGH or Just Another WAIT? 😮 | Latest Update &amp; Ground Reality #bank #rrb</h3>
+        <a href="https://www.youtube.com/watch?v=ZuyZQ580eco" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #12</div>
+        <h3>क्या आप भी संविदा कर्मचारी हैं? Temporary, contractual, and outsourced employees #bank #salary</h3>
+        <a href="https://www.youtube.com/watch?v=Vbh79WI0xx4" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #13</div>
+        <h3>😱😳 13th bipartite settlement vs 8th pay commission 🤑💰: Bank PO vs SSC CGL Level 8 #bank #salary</h3>
+        <a href="https://www.youtube.com/watch?v=D5lt21rMhPc" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #14</div>
+        <h3>😲😱 Bank Special Allowance Litigation 🤔💭 – Legal Proceedings &amp; Present Status #bank #retirees</h3>
+        <a href="https://www.youtube.com/watch?v=KVpo0X5gH8Q" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #15</div>
+        <h3>😱😳 Should you commute your pension 🤔💬? Retirement plan | PSBs/RRBs vs Central/State #bank #retirees</h3>
+        <a href="https://www.youtube.com/watch?v=bUmC2Zo129k" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #16</div>
+        <h3>😲😱 Bank Pension Update 2026 🤔💭: M.C. Singla Case | Supreme Court Verdict #bank #retirees</h3>
+        <a href="https://www.youtube.com/watch?v=taZwG7neZ1k" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #17</div>
+        <h3>😲😱 RBI Grade B Officer Salary 2026 💰🤑 | Pay Structure, Perks &amp; Career Growth #rbi #salary</h3>
+        <a href="https://www.youtube.com/watch?v=rnkynTjR-JA" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #18</div>
+        <h3>😲😱 IDBI Bank Strike on December 3, 2026 🤔💭 – Why Are Employees Opposing? #bank #salary</h3>
+        <a href="https://www.youtube.com/watch?v=MDwEQDif8LM" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #19</div>
+        <h3>😲😱 Special Allowance – The hidden 🤔💰 financial loss in a banker's retirement benefits!! #bank</h3>
+        <a href="https://www.youtube.com/watch?v=vZe_NUgEC0g" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #20</div>
+        <h3>😲😱 Indian Banking Under Foreign Control 🤔💸? IDBI, RBL | Who Owns What? #bank #privatisation</h3>
+        <a href="https://www.youtube.com/watch?v=cig9hZ2BvsE" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #21</div>
+        <h3>😲😱 Newly Recruited Bank PO Salary 🤑 💸 from November 2026 | PSBs &amp; RRBs #bank #salary</h3>
+        <a href="https://www.youtube.com/watch?v=tGS3SpUrJNE" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #22</div>
+        <h3>💶 😲 SBI PO Salary November 2026 😱 🤑 | Newly Recruited Bank PO Salary Structure #bank #salary</h3>
+        <a href="https://www.youtube.com/watch?v=bdyP485KuuI" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #23</div>
+        <h3>Latest Bank Clerk Salary 2026 😲🤑 for New Recruit | SBI vs PSBs vs RRBs #bank #salary</h3>
+        <a href="https://www.youtube.com/watch?v=VYIVDStkVXk" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #24</div>
+        <h3>🏛️ PENSION UPDATION — THE VERDICT IS COMING ⚖️ 😲🤔 | 13th Bipartite Settlement #bank #retirees</h3>
+        <a href="https://www.youtube.com/watch?v=AAnB6vn-wSA" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #25</div>
+        <h3>🎯 Diploma in Banking &amp; Finance (DBF) 😲😱 — An Opportunity for Newly Recruited Bank Employees! #bank</h3>
+        <a href="https://www.youtube.com/watch?v=gu9WZzyPBhc" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #26</div>
+        <h3>Bank Job – Dream Career or Daily Pressure? 😲😱 | अगला जनम मोहे बैंकर ना कीजे 😟😰 #bank #rrb</h3>
+        <a href="https://www.youtube.com/watch?v=wiI3pk5GbkQ" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #27</div>
+        <h3>RRB IPO Explained 💯🏦 Future of Regional Rural Banks 🤔💭 #bank #rrb #ipo</h3>
+        <a href="https://www.youtube.com/watch?v=1rxrDJPQDso" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #28</div>
+        <h3>📢 Bank PO Salary Projection After the 13th Bipartite Settlement 😲 😱 | PSBs and RRBs #bank #salary</h3>
+        <a href="https://www.youtube.com/watch?v=BMt8Ssl3kcI" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #29</div>
+        <h3>🤑😳 13th Bipartite Settlement: CSA Salary Projection 🔥😲 | New Joinee Salary 2027 #bank #csa</h3>
+        <a href="https://www.youtube.com/watch?v=jBfXVY7p71U" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #30</div>
+        <h3>😱😳 Banks AGM Salary: Myth vs Reality 🤔😲 | How Much Salary Actually Comes In-Hand? #bank #salary</h3>
+        <a href="https://www.youtube.com/watch?v=u5gE_zEN3yQ" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #31</div>
+        <h3>Field Supervisor to AGM: My 37-Year RRB Banking Journey 😊😊🏦🏦 #bank #rrb</h3>
+        <a href="https://www.youtube.com/watch?v=snLhzJquBY4" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #32</div>
+        <h3>3-Day Bank Strike Deferred! Gain or Loss for Employees? What's next 🤔😕 #bank #bankstrike</h3>
+        <a href="https://www.youtube.com/watch?v=Fw7Shn8HZAA" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #33</div>
+        <h3>😱😳 My Salary Journey as AGM 🤑💰 | Expected salary after 13th Bipartite Settlement #bank #rrb</h3>
+        <a href="https://www.youtube.com/watch?v=yFDosttb0pQ" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #34</div>
+        <h3>3-Day Mega Bank Strike 2026 😲😲 | Complete Facts, Demands &amp; Impact #bank #bankstrike</h3>
+        <a href="https://www.youtube.com/watch?v=naUQPGmspdg" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #35</div>
+        <h3>SBI PO 2026 Psychometric Test 🧐🤯 | Complete Guide, Pattern, Questions &amp; Preparation Strategy #bank</h3>
+        <a href="https://www.youtube.com/watch?v=tuGvq2XEMfY" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #36</div>
+        <h3>RRBs Record-Breaking Performance 😲😱! ₹10,176 Crore Profit in FY 2025-26 #bank #rrb</h3>
+        <a href="https://www.youtube.com/watch?v=op3VjDtgotk" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #37</div>
+        <h3>EAC-PM Report 2026: PSBs More Efficient Than Private Banks? 🫡😱 #bank #psb #privatebank</h3>
+        <a href="https://www.youtube.com/watch?v=qpovLzna4Cs" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #38</div>
+        <h3>SBI PO Salary 2026 😲🤑 | New Recruit Gross Salary + ₹10,000 Monthly Perks &amp; Benefits #bank #sbipo</h3>
+        <a href="https://www.youtube.com/watch?v=trin8Ilvrl4" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #39</div>
+        <h3>IBPS RRB 2026 Notification 😲😲 | Clerk, PO &amp; Officer Vacancies | Salary &amp; Career 💯💶</h3>
+        <a href="https://www.youtube.com/watch?v=gXzJfoPq7eQ" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #40</div>
+        <h3>PSB/RRB vs SBI Salary 2026 🔥 Gross Salary ₹49,020 vs ₹48,250 | CSA and JA #bank #bankingexams</h3>
+        <a href="https://www.youtube.com/watch?v=McGGUrQdYiE" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #41</div>
+        <h3>Reasoning for IBPS/RRB/SBI/PSBs PO &amp; CSA (Clerk) | Reasoning Practice Set 5 #reasoning #bank</h3>
+        <a href="https://www.youtube.com/watch?v=CsS5LIKlvCQ" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #42</div>
+        <h3>Latest PO Salary Aug 2026: PSBs, RRBs &amp; SBI (Scale-I) - Complete Breakup &amp; Future Projections!</h3>
+        <a href="https://www.youtube.com/watch?v=6dxfVe6lVc4" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #43</div>
+        <h3>Reasoning for IBPS/RRB/SBI/PSBs PO &amp; CSA (Clerk) | Reasoning Practice Set 4 #reasoning #bank</h3>
+        <a href="https://www.youtube.com/watch?v=UgCJZ5D8llI" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #44</div>
+        <h3>Can You Find the Odd Set? | Alphabet Numeric Sequence Puzzle | practice set 3 #bank #ytvideos</h3>
+        <a href="https://www.youtube.com/watch?v=GsmerdyqfpY" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #45</div>
+        <h3>The Great Government Job Puzzle 🏦 | Prestige vs Peace of Mind | #bank #sbi #rrb #ibps #psb #salary</h3>
+        <a href="https://www.youtube.com/watch?v=sY4qxHnv3kk" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #46</div>
+        <h3>🔥 Can You Solve All 20 Alphabet Analogy Questions? Banking Chanakya with Prem #bank #rrb</h3>
+        <a href="https://www.youtube.com/watch?v=ID-miqhAPoE" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #47</div>
+        <h3>Salary, perks, benefits and career opportunities in Public Sector Banks (PSBs) #bank</h3>
+        <a href="https://www.youtube.com/watch?v=prf5aZnMKo0" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #48</div>
+        <h3>Career in Regional Rural Banks (RRBs) 2026 | Business Performance Indicators &amp; Future Opportunities</h3>
+        <a href="https://www.youtube.com/watch?v=Z94k8shukp4" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #49</div>
+        <h3>🔥 Reasoning Practice Set 01 | Number Analogy Tricks &amp; Concepts | Banking Chanakya with Prem #exams</h3>
+        <a href="https://www.youtube.com/watch?v=GKqazXzs4HM" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+      <div class="video-card">
+        <div class="num">Video #50</div>
+        <h3>💰 RRB Customer Service Associate (Clerk) Salary 2026 | Latest Salary, Allowances and benefits</h3>
+        <a href="https://www.youtube.com/watch?v=z-uU5oo_GOo" target="_blank" rel="noopener">Watch Video →</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2026 Banking Chanakya with Prem · Fan-made video library &amp; pension tools linking to the official YouTube channel.</p>
+  </footer>
+
+</body>
+</html>
